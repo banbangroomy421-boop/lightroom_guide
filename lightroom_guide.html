@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lightroom Mobile かんたんガイド</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'Hiragino Sans','Noto Sans JP',sans-serif;background:#f8f5f2;color:#1a1a1a;line-height:1.6;}
+  .hero{background:#1a1a1a;color:#fff;padding:3rem 1.5rem 2.5rem;text-align:center;}
+  .hero-badge{display:inline-block;background:#1D9E75;color:#fff;font-size:11px;font-weight:700;padding:4px 12px;border-radius:20px;margin-bottom:1rem;letter-spacing:0.08em;}
+  .hero h1{font-size:24px;font-weight:700;margin-bottom:0.5rem;}
+  .hero p{font-size:14px;color:#aaa;line-height:1.7;}
+  .toc{background:#fff;border-bottom:1px solid #eee;padding:1rem 1.5rem;display:flex;gap:0.75rem;flex-wrap:wrap;}
+  .toc a{font-size:12px;color:#1D9E75;text-decoration:none;background:#E1F5EE;padding:4px 10px;border-radius:20px;font-weight:500;}
+  .container{max-width:900px;margin:0 auto;padding:2rem 1rem;}
+  .section{margin-bottom:3rem;}
+  .section-header{display:flex;align-items:center;gap:10px;margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:2px solid #1a1a1a;}
+  .section-num{width:32px;height:32px;background:#1a1a1a;color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;}
+  .section-title{font-size:18px;font-weight:700;}
+  .section-sub{font-size:12px;color:#888;margin-left:auto;}
+  .panel-row{display:flex;gap:1.5rem;align-items:flex-start;margin-bottom:2rem;}
+  .phone-wrap{flex-shrink:0;}
+  .phone-outer{background:#111;border-radius:36px;padding:8px;border:2.5px solid #222;width:185px;}
+  .phone{background:#1c1c1e;border-radius:28px;overflow:hidden;}
+  .sbar{background:#000;padding:7px 14px 5px;display:flex;justify-content:space-between;align-items:center;}
+  .stime{color:#fff;font-size:10px;font-weight:700;}
+  .sicns{display:flex;gap:3px;align-items:center;font-size:8px;color:#fff;}
+  .batt{background:#4ade80;color:#000;font-size:7px;font-weight:700;padding:1px 4px;border-radius:2px;}
+  .tbar{background:#1c1c1e;display:flex;align-items:center;justify-content:space-between;padding:5px 10px;}
+  .tb-l{color:#bbb;font-size:11px;}
+  .tb-r{display:flex;gap:5px;align-items:center;font-size:8px;color:#bbb;}
+  .tb-g{color:#1D9E75;}
+  .parea{background:#242424;height:115px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .hist{position:absolute;top:5px;left:5px;background:rgba(0,0,0,0.75);border-radius:3px;padding:3px;}
+  .photo-icon{font-size:24px;opacity:0.2;}
+  .tabs{background:#1a1a1a;display:flex;justify-content:space-around;padding:6px 2px 4px;border-top:1px solid #2a2a2a;}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:3px 3px;border-radius:6px;min-width:22px;}
+  .tab.on{background:#2e2e2e;}
+  .tic{font-size:11px;line-height:1.2;}
+  .tlbl{font-size:5.5px;color:#666;text-align:center;line-height:1.2;}
+  .tab.on .tlbl{color:#fff;}
+  .panel{background:#1a1a1a;padding:8px 10px 10px;}
+  .hrow{display:flex;align-items:center;gap:5px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid #2a2a2a;}
+  .tgl{width:20px;height:11px;background:#333;border-radius:6px;}
+  .htxt{font-size:7px;color:#666;flex:1;}
+  .cvbtn{color:#1D9E75;font-size:7px;font-weight:600;}
+  .sr{display:flex;align-items:center;gap:5px;margin-bottom:7px;}
+  .sn{font-size:7.5px;color:#ccc;min-width:52px;}
+  .sn.dim{color:#444;}
+  .st{flex:1;height:2px;background:#333;border-radius:1px;position:relative;}
+  .sth{width:13px;height:13px;background:#ddd;border-radius:50%;position:absolute;top:-5.5px;left:50%;transform:translateX(-50%);}
+  .sth.dim{background:#444;}
+  .sth.right{left:70%;}
+  .sth.left{left:20%;}
+  .sv{font-size:7px;color:#777;min-width:16px;text-align:right;}
+  .sv.green{color:#1D9E75;}
+  .stc{flex:1;height:2px;border-radius:1px;position:relative;}
+  .stc.temp{background:linear-gradient(to right,#4488ff,#ffcc00);}
+  .stc.tint{background:linear-gradient(to right,#22cc88,#cc44cc);}
+  .stc.vib{background:linear-gradient(to right,#888,#ff8800);}
+  .stc.sat{background:linear-gradient(to right,#888,#ff4400);}
+  .stc.sharp{background:linear-gradient(to right,#888,#ff8800);}
+  .stc.gray{background:#333;}
+  .sub-tabs{display:flex;border-bottom:1px solid #2a2a2a;margin-bottom:8px;}
+  .stab{font-size:7px;color:#666;padding:4px 6px;border-bottom:2px solid transparent;flex:1;text-align:center;}
+  .stab.on{color:#fff;border-bottom-color:#fff;}
+  .row2{display:flex;align-items:center;gap:5px;margin-bottom:6px;}
+  .wbtxt{font-size:7px;color:#ccc;min-width:52px;}
+  .wbval{font-size:7px;color:#ccc;}
+  .wbdd{color:#1D9E75;font-size:7px;}
+  .wbpicker{margin-left:auto;font-size:10px;}
+  .bnw-row{display:flex;align-items:center;gap:6px;margin-bottom:8px;}
+  .bnwtgl{width:22px;height:12px;background:#333;border-radius:6px;}
+  .bnwtxt{font-size:7px;color:#ccc;}
+  .cbtn{background:#2a2a2a;border-radius:5px;padding:3px 5px;font-size:6.5px;color:#ccc;}
+  .bbar{background:#1a1a1a;display:flex;justify-content:space-around;padding:7px 8px 9px;border-top:1px solid #2a2a2a;}
+  .bic{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+  .bic.on{background:#2563EB;}
+  .bsym{color:#777;font-size:9px;}
+  .bic.on .bsym{color:#fff;}
+  .exp-col{flex:1;min-width:0;}
+  .panel-label{font-size:11px;font-weight:700;color:#888;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.75rem;}
+  .item-card{background:#fff;border-radius:10px;padding:0.875rem 1rem;margin-bottom:0.625rem;border-left:3px solid #ddd;}
+  .item-card.green{border-left-color:#1D9E75;}
+  .item-card.pink{border-left-color:#D4537E;}
+  .item-card.amber{border-left-color:#EF9F27;}
+  .item-card.blue{border-left-color:#378ADD;}
+  .item-card.purple{border-left-color:#7F77DD;}
+  .item-name{font-size:13px;font-weight:700;color:#1a1a1a;margin-bottom:3px;}
+  .item-what{font-size:12px;color:#555;margin-bottom:5px;line-height:1.5;}
+  .item-tip{display:flex;gap:5px;align-items:flex-start;margin-top:5px;}
+  .tip-badge{font-size:10px;font-weight:700;background:#FAEEDA;color:#412402;padding:1px 7px;border-radius:20px;white-space:nowrap;flex-shrink:0;}
+  .tip-badge.green{background:#E1F5EE;color:#085041;}
+  .tip-text{font-size:11px;color:#555;line-height:1.5;}
+  .divider{height:1px;background:#eee;margin:1.5rem 0;}
+  .share-area{background:#1c1c1e;padding:10px 12px;}
+  .sh-hdr{display:flex;align-items:center;margin-bottom:8px;}
+  .sh-x{color:#bbb;font-size:10px;}
+  .sh-tit{font-size:9px;color:#fff;font-weight:600;flex:1;text-align:center;}
+  .sh-all{color:#fff;font-size:6.5px;background:#2a2a2a;padding:2px 5px;border-radius:3px;}
+  .throw{display:flex;gap:5px;margin-bottom:8px;justify-content:center;}
+  .th{width:58px;height:72px;background:#2a2a2a;border-radius:4px;position:relative;}
+  .th.sel{border:2px solid #2563EB;}
+  .chk{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:14px;height:14px;background:#2563EB;border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:8px;color:#fff;}
+  .uchk{position:absolute;bottom:3px;left:50%;transform:translateX(-50%);width:14px;height:14px;border:1.5px solid #444;border-radius:2px;}
+  .acrow{display:flex;justify-content:space-around;padding:7px 0;border-top:1px solid #2a2a2a;border-bottom:1px solid #2a2a2a;margin-bottom:7px;}
+  .acb{display:flex;flex-direction:column;align-items:center;gap:3px;}
+  .acc{width:30px;height:30px;background:#1a1a1a;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;}
+  .acl{font-size:6.5px;color:#bbb;}
+  .svrow{display:flex;align-items:center;gap:6px;padding:5px 0;border-bottom:1px solid #222;}
+  .svic{color:#bbb;font-size:10px;min-width:12px;}
+  .svtxt{font-size:7.5px;color:#fff;}
+  .svsub{font-size:6.5px;color:#555;}
+  .arr{color:#444;font-size:8px;margin-left:auto;}
+  .tip-box{background:#E1F5EE;border-radius:8px;padding:0.75rem 1rem;margin-top:0.75rem;}
+  .tip-box p{font-size:12px;color:#085041;line-height:1.6;}
+  .tip-box strong{font-weight:700;}
+  footer{background:#1a1a1a;color:#666;text-align:center;font-size:11px;padding:2rem;margin-top:2rem;}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">📸 ハンドメイド作家さん向け</div>
+  <h1>Lightroom Mobile<br>かんたん使い方ガイド</h1>
+  <p>各ボタン・スライダーの意味と使い方を<br>わかりやすく解説します</p>
+</div>
+
+<div class="toc">
+  <a href="#light">💡 ライト</a>
+  <a href="#color">🎨 カラー</a>
+  <a href="#effect">✨ 効果</a>
+  <a href="#detail">🔍 ディテール</a>
+  <a href="#save">💾 保存</a>
+</div>
+
+<div class="container">
+
+  <!-- ===== LIGHT ===== -->
+  <div class="section" id="light">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">ライト — 明るさを調整する</div>
+      <div class="section-sub">まず最初に触るパネル</div>
+    </div>
+
+    <div class="panel-row">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone">
+            <div class="sbar"><div class="stime">13:08</div><div class="sicns">▌▌▌ wifi <span class="batt">80</span></div></div>
+            <div class="tbar"><div class="tb-l">＜</div><div class="tb-r"><span>ⓘ</span><span>↩</span><span>?</span><span class="tb-g">↑□</span><span class="tb-g">☁</span><span>•••</span></div></div>
+            <div class="parea">
+              <div class="hist"><svg width="52" height="24" viewBox="0 0 52 24"><polyline points="0,24 6,18 11,9 15,3 19,9 24,17 30,22 38,24" fill="none" stroke="#aaa" stroke-width="1"/><polyline points="8,24 13,12 17,3 21,2 25,10 31,20 37,24" fill="none" stroke="#44f" stroke-width="1"/><polyline points="11,24 16,10 20,3 23,2 26,12 32,22 38,24" fill="none" stroke="#ee0" stroke-width="1"/></svg></div>
+              <div class="photo-icon">👗</div>
+            </div>
+            <div class="tabs">
+              <div class="tab"><div class="tic">🖼</div><div class="tlbl">自動</div></div>
+              <div class="tab on"><div class="tic">☀️</div><div class="tlbl">ライト</div></div>
+              <div class="tab"><div class="tic">🌡</div><div class="tlbl">カラー</div></div>
+              <div class="tab"><div class="tic">💧</div><div class="tlbl">ぼかし</div></div>
+              <div class="tab"><div class="tic">□</div><div class="tlbl">効果</div></div>
+              <div class="tab"><div class="tic">▲</div><div class="tlbl">ディテール</div></div>
+            </div>
+            <div class="panel">
+              <div class="hrow"><div class="tgl"></div><div class="htxt">HDR</div><div class="cvbtn">カーブ ▶</div></div>
+              <div class="sr"><div class="sn">露光量</div><div class="st"><div class="sth right"></div></div><div class="sv green">+0.1</div></div>
+              <div class="sr"><div class="sn">コントラスト</div><div class="st"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">ハイライト</div><div class="st"><div class="sth left"></div></div><div class="sv green">-30</div></div>
+              <div class="sr"><div class="sn">シャドウ</div><div class="st"><div class="sth right"></div></div><div class="sv green">+25</div></div>
+              <div class="sr"><div class="sn dim">白レベル</div><div class="st"><div class="sth dim"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn dim">黒レベル</div><div class="st"><div class="sth dim"></div></div><div class="sv">0</div></div>
+            </div>
+            <div class="bbar">
+              <div class="bic"><div class="bsym">✦</div></div>
+              <div class="bic"><div class="bsym">⊙</div></div>
+              <div class="bic"><div class="bsym">⤢</div></div>
+              <div class="bic on"><div class="bsym">≡</div></div>
+              <div class="bic"><div class="bsym">⊞</div></div>
+              <div class="bic"><div class="bsym">□</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <div class="panel-label">各スライダーの意味</div>
+        <div class="item-card green">
+          <div class="item-name">☀️ 露光量（明るさ全体）</div>
+          <div class="item-what">写真全体の明るさを調整します。右に動かすと明るく、左に動かすと暗くなります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">作品が全体的に暗い・影になってしまっているときは右に少し動かしてみよう</span></div>
+        </div>
+        <div class="item-card amber">
+          <div class="item-name">◑ コントラスト（メリハリ）</div>
+          <div class="item-what">明るい部分と暗い部分の差をはっきりさせます。右に動かすとくっきり、左に動かすとふんわりした印象になります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">ふんわりやわらかい作品写真にしたいときは少し左に。引き締まった印象にしたいときは少し右に</span></div>
+        </div>
+        <div class="item-card pink">
+          <div class="item-name">✦ ハイライト（明るすぎる部分）</div>
+          <div class="item-what">写真の中で白く飛んでしまっている（明るすぎる）部分を抑えます。左に動かすと明るい部分が落ち着きます。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">白い背景や光が当たりすぎて白くなってしまっているときは左へ。ー30〜ー50くらいがおすすめ</span></div>
+        </div>
+        <div class="item-card blue">
+          <div class="item-name">◐ シャドウ（暗すぎる部分）</div>
+          <div class="item-what">写真の暗い部分（影になっているところ）を明るくします。右に動かすと影の中が見えやすくなります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">作品の影の部分が真っ暗で見えないときに右へ。+20〜+40くらいが自然でおすすめ</span></div>
+        </div>
+        <div class="item-card">
+          <div class="item-name">▲ 白レベル / 黒レベル</div>
+          <div class="item-what">白レベルは写真の一番明るい部分、黒レベルは一番暗い部分の細かい調整です。上の4つで十分なことが多いので、最初は触らなくてOKです。</div>
+          <div class="item-tip"><span class="tip-badge">ポイント</span><span class="tip-text">慣れてきたら使ってみよう。黒レベルを少し下げると全体が引き締まった印象に</span></div>
+        </div>
+        <div class="tip-box">
+          <p><strong>まずこの順番で試してみて！</strong><br>① 露光量で全体の明るさを合わせる → ② ハイライトを少し下げる → ③ シャドウを少し上げる<br>これだけで作品写真がぐっとよくなります。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== COLOR ===== -->
+  <div class="section" id="color">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">カラー — 色を調整する</div>
+      <div class="section-sub">雰囲気・世界観を作るパネル</div>
+    </div>
+
+    <div class="panel-row">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone">
+            <div class="sbar"><div class="stime">13:08</div><div class="sicns">▌▌▌ wifi <span class="batt">79</span></div></div>
+            <div class="tbar"><div class="tb-l">＜</div><div class="tb-r"><span>ⓘ</span><span>↩</span><span>?</span><span class="tb-g">↑□</span><span class="tb-g">☁</span><span>•••</span></div></div>
+            <div class="parea">
+              <div class="hist"><svg width="52" height="24" viewBox="0 0 52 24"><polyline points="0,24 6,18 11,9 15,3 19,9 24,17 30,22 38,24" fill="none" stroke="#aaa" stroke-width="1"/><polyline points="8,24 13,12 17,3 21,2 25,10 31,20 37,24" fill="none" stroke="#44f" stroke-width="1"/><polyline points="11,24 16,10 20,3 23,2 26,12 32,22 38,24" fill="none" stroke="#ee0" stroke-width="1"/></svg></div>
+              <div class="photo-icon">👗</div>
+            </div>
+            <div class="tabs">
+              <div class="tab"><div class="tic">🖼</div><div class="tlbl">自動</div></div>
+              <div class="tab"><div class="tic">☀️</div><div class="tlbl">ライト</div></div>
+              <div class="tab on"><div class="tic">🌡</div><div class="tlbl">カラー</div></div>
+              <div class="tab"><div class="tic">💧</div><div class="tlbl">ぼかし</div></div>
+              <div class="tab"><div class="tic">□</div><div class="tlbl">効果</div></div>
+              <div class="tab"><div class="tic">▲</div><div class="tlbl">ディテール</div></div>
+            </div>
+            <div class="panel">
+              <div class="bnw-row">
+                <div class="bnwtgl"></div><div class="bnwtxt">白黒</div>
+                <div class="cbtn">色調整</div>
+                <div class="cbtn">カラーミキサー</div>
+              </div>
+              <div class="row2"><div class="wbtxt">ホワイトバランス</div><div class="wbval">撮影時</div><div class="wbdd"> ∨</div><div class="wbpicker">🖊</div></div>
+              <div class="sr"><div class="sn">色温度</div><div class="stc temp"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">色かぶり補正</div><div class="stc tint"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">自然な彩度</div><div class="stc vib"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">彩度</div><div class="stc sat"><div class="sth"></div></div><div class="sv">0</div></div>
+            </div>
+            <div class="bbar">
+              <div class="bic"><div class="bsym">✦</div></div>
+              <div class="bic"><div class="bsym">⊙</div></div>
+              <div class="bic"><div class="bsym">⤢</div></div>
+              <div class="bic on"><div class="bsym">≡</div></div>
+              <div class="bic"><div class="bsym">⊞</div></div>
+              <div class="bic"><div class="bsym">□</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <div class="panel-label">各スライダーの意味</div>
+        <div class="item-card blue">
+          <div class="item-name">🌡 色温度（あたたかさ・冷たさ）</div>
+          <div class="item-what">写真の色の雰囲気を調整します。右（黄色側）に動かすとあたたかみのある色合いに、左（青色側）に動かすとクールで清潔感のある色合いになります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">白い背景が黄色っぽく見えるときは少し左へ。ナチュラル・温かみのある世界観にしたいときは少し右へ</span></div>
+        </div>
+        <div class="item-card purple">
+          <div class="item-name">🟢 色かぶり補正（緑・ピンクの調整）</div>
+          <div class="item-what">緑がかった色味やピンクがかった色味を調整します。右に動かすとピンク寄りに、左に動かすと緑寄りになります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">白い背景が緑っぽく見えるときは少し右へ。ほとんどの場合は0のままでOK</span></div>
+        </div>
+        <div class="item-card green">
+          <div class="item-name">🌈 自然な彩度（色の鮮やかさ・自然版）</div>
+          <div class="item-what">すでに鮮やかな色はそのままに、くすんでいる色だけを鮮やかにしてくれます。「彩度」より自然な仕上がりになります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">作品の色をもっと鮮やかにしたいときにまずこちらを試して。+10〜+20くらいが自然でおすすめ</span></div>
+        </div>
+        <div class="item-card amber">
+          <div class="item-name">🎨 彩度（色の鮮やかさ・全体版）</div>
+          <div class="item-what">写真全体の色の鮮やかさを調整します。右に動かすと全部の色が鮮やかになり、左に動かすと色が薄くなります。0にするとほぼモノクロになります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">少し上げると華やかに。ただし上げすぎると不自然になるので注意。まず「自然な彩度」を試してみて</span></div>
+        </div>
+        <div class="tip-box">
+          <p><strong>白い背景をきれいに見せるコツ</strong><br>色温度を少し左（−200〜−500）に動かすと、黄色っぽい白が清潔感のある白に近づきます。まずここから試してみてください！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== EFFECT ===== -->
+  <div class="section" id="effect">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">効果 — 質感・雰囲気を足す</div>
+      <div class="section-sub">慣れてきたら使ってみよう</div>
+    </div>
+
+    <div class="panel-row">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone">
+            <div class="sbar"><div class="stime">13:08</div><div class="sicns">▌▌▌ wifi <span class="batt">79</span></div></div>
+            <div class="tbar"><div class="tb-l">＜</div><div class="tb-r"><span>ⓘ</span><span>↩</span><span>?</span><span class="tb-g">↑□</span><span class="tb-g">☁</span><span>•••</span></div></div>
+            <div class="parea">
+              <div class="hist"><svg width="52" height="24" viewBox="0 0 52 24"><polyline points="0,24 6,18 11,9 15,3 19,9 24,17 30,22 38,24" fill="none" stroke="#aaa" stroke-width="1"/><polyline points="8,24 13,12 17,3 21,2 25,10 31,20 37,24" fill="none" stroke="#44f" stroke-width="1"/></svg></div>
+              <div class="photo-icon">👗</div>
+            </div>
+            <div class="tabs">
+              <div class="tab"><div class="tic">☀️</div><div class="tlbl">ライト</div></div>
+              <div class="tab"><div class="tic">🌡</div><div class="tlbl">カラー</div></div>
+              <div class="tab"><div class="tic">💧</div><div class="tlbl">ぼかし</div></div>
+              <div class="tab on"><div class="tic">□</div><div class="tlbl">効果</div></div>
+              <div class="tab"><div class="tic">▲</div><div class="tlbl">ディテール</div></div>
+              <div class="tab"><div class="tic">🔲</div><div class="tlbl">レンズ</div></div>
+            </div>
+            <div class="panel">
+              <div class="sub-tabs">
+                <div class="stab on">効果</div>
+                <div class="stab">周辺光量補正</div>
+                <div class="stab">粒子</div>
+              </div>
+              <div class="sr"><div class="sn">テクスチャ</div><div class="st"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">明瞭度</div><div class="st"><div class="sth"></div></div><div class="sv">0</div></div>
+              <div class="sr"><div class="sn">かすみの除去</div><div class="st"><div class="sth"></div></div><div class="sv">0</div></div>
+            </div>
+            <div class="bbar">
+              <div class="bic"><div class="bsym">✦</div></div>
+              <div class="bic"><div class="bsym">⊙</div></div>
+              <div class="bic"><div class="bsym">⤢</div></div>
+              <div class="bic on"><div class="bsym">≡</div></div>
+              <div class="bic"><div class="bsym">⊞</div></div>
+              <div class="bic"><div class="bsym">□</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <div class="panel-label">「効果」タブ</div>
+        <div class="item-card amber">
+          <div class="item-name">🪨 テクスチャ（素材感）</div>
+          <div class="item-what">写真の素材感・質感を強調します。右に動かすと布や毛糸などの繊維がよりリアルに見えます。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">ニットやレザーなど、素材感を伝えたいハンドメイド作品に。+10〜+30くらいが自然</span></div>
+        </div>
+        <div class="item-card pink">
+          <div class="item-name">◉ 明瞭度（輪郭のくっきり感）</div>
+          <div class="item-what">写真の輪郭・ディテールをくっきりさせます。右に動かすとはっきりした印象に、左に動かすとふんわりした印象になります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">ピアスや指輪などの細かいアクセサリーをくっきり見せたいときに右へ。マイナスにすると肌がなめらかに</span></div>
+        </div>
+        <div class="item-card blue">
+          <div class="item-name">🌫 かすみの除去（霞を取る）</div>
+          <div class="item-what">写真全体のモヤっとした感じを取り除きます。右に動かすとコントラストが上がり鮮明になります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">写真がなんとなく白っぽくくすんでいるときに少し右へ。上げすぎると不自然になるので注意</span></div>
+        </div>
+        <div class="panel-label" style="margin-top:1rem;">「周辺光量補正」タブ</div>
+        <div class="item-card purple">
+          <div class="item-name">◯ 周辺光量補正（四隅の明るさ）</div>
+          <div class="item-what">写真の四隅（コーナー）の明るさを調整します。左に動かすと四隅が暗くなり、作品が中央に引き立つ効果があります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">作品を際立たせたいときに−20〜−30くらい下げると、ドラマチックな雰囲気になる</span></div>
+        </div>
+        <div class="panel-label" style="margin-top:1rem;">「粒子」タブ</div>
+        <div class="item-card">
+          <div class="item-name">✧ 粒子（フィルム風ざらつき）</div>
+          <div class="item-what">写真にフィルム写真のような粒々した質感を加えます。右に動かすほどざらつきが強くなります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">ヴィンテージ・アンティーク系の作品をレトロな雰囲気に見せたいときに。+10〜+20くらいが自然</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== DETAIL ===== -->
+  <div class="section" id="detail">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">ディテール — 細部を整える</div>
+      <div class="section-sub">最後の仕上げに使うパネル</div>
+    </div>
+
+    <div class="panel-row">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone">
+            <div class="sbar"><div class="stime">13:09</div><div class="sicns">▌▌▌ wifi <span class="batt">79</span></div></div>
+            <div class="tbar"><div class="tb-l">＜</div><div class="tb-r"><span>ⓘ</span><span>↩</span><span>?</span><span class="tb-g">↑□</span><span class="tb-g">☁</span><span>•••</span></div></div>
+            <div class="parea">
+              <div class="hist"><svg width="52" height="24" viewBox="0 0 52 24"><polyline points="0,24 6,18 11,9 15,3 19,9 24,17 30,22 38,24" fill="none" stroke="#aaa" stroke-width="1"/><polyline points="8,24 13,12 17,3 21,2 25,10 31,20 37,24" fill="none" stroke="#44f" stroke-width="1"/></svg></div>
+              <div class="photo-icon">👗</div>
+            </div>
+            <div class="tabs">
+              <div class="tab"><div class="tic">☀️</div><div class="tlbl">ライト</div></div>
+              <div class="tab"><div class="tic">🌡</div><div class="tlbl">カラー</div></div>
+              <div class="tab"><div class="tic">💧</div><div class="tlbl">ぼかし</div></div>
+              <div class="tab"><div class="tic">□</div><div class="tlbl">効果</div></div>
+              <div class="tab on"><div class="tic">▲</div><div class="tlbl">ディテール</div></div>
+              <div class="tab"><div class="tic">🔲</div><div class="tlbl">レンズ</div></div>
+            </div>
+            <div class="panel">
+              <div class="sub-tabs">
+                <div class="stab on">シャープ</div>
+                <div class="stab">ノイズ</div>
+                <div class="stab">カラーノイズ</div>
+              </div>
+              <div class="sr"><div class="sn">シャープ</div><div class="stc sharp"><div class="sth left"></div></div><div class="sv">0</div></div>
+            </div>
+            <div class="bbar">
+              <div class="bic"><div class="bsym">✦</div></div>
+              <div class="bic"><div class="bsym">⊙</div></div>
+              <div class="bic"><div class="bsym">⤢</div></div>
+              <div class="bic on"><div class="bsym">≡</div></div>
+              <div class="bic"><div class="bsym">⊞</div></div>
+              <div class="bic"><div class="bsym">□</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <div class="panel-label">「シャープ」タブ</div>
+        <div class="item-card amber">
+          <div class="item-name">🔪 シャープ（輪郭の鋭さ）</div>
+          <div class="item-what">写真のエッジ（輪郭）をシャープにします。右に動かすとディテールがくっきりと見えるようになります。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">ピアス・指輪・刺繍など細かい細工を鮮明に見せたいときに。+20〜+40くらいが目安。上げすぎは不自然に</span></div>
+        </div>
+        <div class="panel-label" style="margin-top:1rem;">「ノイズ」タブ</div>
+        <div class="item-card blue">
+          <div class="item-name">☁️ ノイズの軽減（ざらつきを消す）</div>
+          <div class="item-what">暗い場所で撮ったときに出やすい、砂嵐のような粒々（ノイズ）を消します。右に動かすとノイズが消えてなめらかになります。</div>
+          <div class="item-tip"><span class="tip-badge green">使いどき</span><span class="tip-text">暗い場所で撮った写真がザラついているときに右へ。明るい場所で撮った写真は0のままでOK</span></div>
+        </div>
+        <div class="panel-label" style="margin-top:1rem;">「カラーノイズ」タブ</div>
+        <div class="item-card green">
+          <div class="item-name">🌈 カラーノイズの軽減（色のざらつきを消す）</div>
+          <div class="item-what">赤や緑の点々（カラーノイズ）が写真に混じっているときに取り除きます。暗い写真によく出ます。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">暗い写真をよく見ると色のざらつきがある場合に右へ。基本は0のままで問題なし</span></div>
+        </div>
+        <div class="tip-box">
+          <p><strong>ディテールパネルは「最後の仕上げ」</strong><br>ライト・カラーで調整し終えたあとに使うパネルです。最初は触らなくてもOK。慣れてきたらシャープだけ少し上げてみると作品写真がぐっと引き締まります！</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SAVE ===== -->
+  <div class="section" id="save">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">保存 — 編集した写真を保存する</div>
+      <div class="section-sub">最後のステップ</div>
+    </div>
+
+    <div class="panel-row">
+      <div class="phone-wrap">
+        <div class="phone-outer">
+          <div class="phone">
+            <div class="sbar"><div class="stime">12:57</div><div class="sicns">▌▌▌ wifi <span class="batt">82</span></div></div>
+            <div class="share-area">
+              <div class="sh-hdr">
+                <div class="sh-x">✕</div>
+                <div class="sh-tit">写真を共有</div>
+                <div class="sh-all">すべて選択</div>
+              </div>
+              <div class="throw">
+                <div class="th" style="background:#2a2020;"><div class="uchk"></div></div>
+                <div class="th sel" style="background:#202020;"><div class="chk">✓</div></div>
+              </div>
+              <div class="acrow">
+                <div class="acb"><div class="acc">📷</div><div class="acl">Instagram</div></div>
+                <div class="acb"><div class="acc" style="font-size:14px;color:#bbb;">↑</div><div class="acl">共有</div></div>
+                <div class="acb"><div class="acc" style="font-size:11px;color:#bbb;">•••</div><div class="acl">書き出し</div></div>
+              </div>
+              <div class="svrow"><div class="svic">↓</div><div><div class="svtxt">デバイスにコピーを保存</div></div><div class="arr">⚙</div></div>
+              <div class="svrow"><div class="svic">🔗</div><div><div class="svtxt">共有リンクを取得</div><div class="svsub">表示のカスタマイズやユーザーの招待など</div></div></div>
+              <div class="svrow"><div class="svic">□</div><div><div class="svtxt">フチを追加して共有...</div></div></div>
+              <div class="svrow" style="border-bottom:none;"><div class="svic">≡</div><div><div class="svtxt">編集プロセスを共有</div></div><div class="arr">▶</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="exp-col">
+        <div class="panel-label">保存・共有の手順</div>
+        <div class="item-card green">
+          <div class="item-name">💾 デバイスにコピーを保存</div>
+          <div class="item-what">編集した写真をスマホのカメラロール（写真アプリ）に保存します。これが一番よく使う保存方法です。</div>
+          <div class="item-tip"><span class="tip-badge green">手順</span><span class="tip-text">上の「↑□」ボタンをタップ → 「デバイスにコピーを保存」をタップ → 完了！</span></div>
+        </div>
+        <div class="item-card blue">
+          <div class="item-name">📷 Instagram（直接投稿）</div>
+          <div class="item-what">編集した写真をそのままInstagramの投稿画面へ送れます。保存せずに直接投稿できます。</div>
+          <div class="item-tip"><span class="tip-badge">使いどき</span><span class="tip-text">編集してすぐInstagramに投稿したいときに便利</span></div>
+        </div>
+        <div class="item-card amber">
+          <div class="item-name">☑ チェックボックス</div>
+          <div class="item-what">複数の写真を同時に保存したいときに使います。青くチェックが入っている写真が保存対象です。</div>
+          <div class="item-tip"><span class="tip-badge">ポイント</span><span class="tip-text">1枚だけ保存するときは1枚だけチェックを入れよう</span></div>
+        </div>
+        <div class="tip-box">
+          <p><strong>元の写真は消えないので安心してください！</strong><br>Lightroomで編集した写真を保存しても、元のオリジナル写真はそのまま残ります。何度でもやり直しができます。</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p>Lightroom Mobile かんたんガイド — ハンドメイド作家さん向け</p>
+  <p style="margin-top:0.5rem;">わからないことがあればいつでも聞いてください</p>
+</footer>
+
+</body>
+</html>
